@@ -18,7 +18,7 @@
         "monochromeImage": "./assets/playstore-icon-512.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.amansingh001.Apnadoctor"
+      "package": "com.aman_singh001.Apnadoctor"
     },
     "web": {
       "output": "static",
