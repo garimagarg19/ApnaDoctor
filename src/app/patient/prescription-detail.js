@@ -1,10 +1,16 @@
-import React, { useState } from 'react';
-import {
-   View, Text, StyleSheet, SafeAreaView, ScrollView,
-   TouchableOpacity, Alert
-} from 'react-native';
-import { useRouter, useLocalSearchParams } from 'expo-router';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
+import { useRouter } from 'expo-router';
+import { useState } from 'react';
+import {
+   Alert,
+   ScrollView,
+   StatusBar,
+   StyleSheet,
+   Text,
+   TouchableOpacity,
+   View
+} from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 const TEAL = '#1A7E8A';
 
@@ -90,6 +96,7 @@ export default function PrescriptionDetailScreen() {
 
    return (
       <SafeAreaView style={styles.safe}>
+         <StatusBar barStyle={'dark-content'} backgroundColor={'#fff'} />
          {/* Top bar */}
          <View style={styles.topBar}>
             <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>

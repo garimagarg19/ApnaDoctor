@@ -1,10 +1,16 @@
+import { Ionicons } from '@expo/vector-icons';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import React, { useState } from 'react';
 import {
-   View, Text, StyleSheet, SafeAreaView, ScrollView,
-   TouchableOpacity, Alert
+   Alert,
+   ScrollView,
+   StatusBar,
+   StyleSheet,
+   Text,
+   TouchableOpacity,
+   View
 } from 'react-native';
-import { useRouter, useLocalSearchParams } from 'expo-router';
-import { Ionicons } from '@expo/vector-icons';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 const TEAL = '#1A7E8A';
 const ACCENT = '#F5C27A';
@@ -166,6 +172,7 @@ export default function BookAppointmentScreen() {
 
    return (
       <SafeAreaView style={styles.safe}>
+         <StatusBar barStyle="dark-content" backgroundColor="#fff" />
          {/* Top bar */}
          <View style={styles.topBar}>
             <TouchableOpacity onPress={goBack} style={styles.backBtn}>
