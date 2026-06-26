@@ -26,24 +26,15 @@ export default function EmergencyContactsScreen() {
    const [name, setName] = useState('');
    const [relation, setRelation] = useState('');
    const [phone, setPhone] = useState('');
+   const [isEditing, setIsEditing] = useState(false);
+   const [editingId, setEditingId] = useState(null);
 
-   const handleAdd = () => {
-      if (!name.trim() || !relation.trim() || !phone.trim()) {
-         Alert.alert('Validation Error', 'All fields are mandatory.');
-         return;
-      }
-      const newContact = {
-         id: String(contacts.length + 1),
-         name: name.trim(),
-         relation: relation.trim(),
-         phone: phone.trim()
-      };
-      setContacts([...contacts, newContact]);
-      setModalVisible(false);
+   const resetForm = () => {
       setName('');
       setRelation('');
       setPhone('');
-      Alert.alert('Success', 'Emergency contact added.');
+      setIsEditing(false);
+      setEditingId(null);
    };
 
    const handleDelete = (id) => {
@@ -61,6 +52,53 @@ export default function EmergencyContactsScreen() {
       Alert.alert('Calling Emergency Contact', `Dialing ${contact.name} (${contact.phone})...`);
    };
 
+   const handleEdit = (contact) => {
+      setIsEditing(true);
+      setEditingId(contact.id);
+
+      setName(contact.name);
+      setRelation(contact.relation);
+      setPhone(contact.phone);
+
+      setModalVisible(true);
+   };
+
+   const handleSave = () => {
+      if (!name.trim() || !relation.trim() || !phone.trim()) {
+         Alert.alert('Validation Error', 'All fields are mandatory.');
+         return;
+      }
+
+      if (isEditing) {
+         const updatedContacts = contacts.map(contact =>
+            contact.id === editingId
+               ? {
+                  ...contact,
+                  name: name.trim(),
+                  relation: relation.trim(),
+                  phone: phone.trim(),
+               }
+               : contact
+         );
+
+         setContacts(updatedContacts);
+         Alert.alert('Success', 'Emergency contact updated.');
+      } else {
+         const newContact = {
+            id: Date.now().toString(),
+            name: name.trim(),
+            relation: relation.trim(),
+            phone: phone.trim(),
+         };
+
+         setContacts([...contacts, newContact]);
+         Alert.alert('Success', 'Emergency contact added.');
+      }
+
+      setModalVisible(false);
+      resetForm();
+   };
+
    return (
       <SafeAreaView style={styles.safe}>
          {/* Top Bar */}
@@ -69,7 +107,7 @@ export default function EmergencyContactsScreen() {
                <Ionicons name="arrow-back" size={24} color="#1a1a1a" />
             </TouchableOpacity>
             <Text style={styles.barTitle}>Emergency Contacts</Text>
-            <TouchableOpacity onPress={() => setModalVisible(true)}>
+            <TouchableOpacity onPress={() => { resetForm(); setModalVisible(true); }}>
                <Ionicons name="add" size={26} color={TEAL} style={{ paddingHorizontal: 10 }} />
             </TouchableOpacity>
          </View>
@@ -103,6 +141,13 @@ export default function EmergencyContactsScreen() {
                      <View style={styles.divider} />
 
                      <View style={styles.actions}>
+                        <TouchableOpacity
+                           style={styles.actionBtn}
+                           onPress={() => handleEdit(c)}
+                        >
+                           <Ionicons name="create-outline" size={16} color={TEAL} />
+                           <Text style={styles.editTxt}>Edit</Text>
+                        </TouchableOpacity>
                         <TouchableOpacity style={styles.actionBtn} onPress={() => handleDelete(c.id)}>
                            <Ionicons name="trash-outline" size={16} color="#aaa" />
                            <Text style={styles.actionBtnTxtDelete}>Remove</Text>
@@ -125,10 +170,15 @@ export default function EmergencyContactsScreen() {
             onRequestClose={() => setModalVisible(false)}
          >
             <View style={styles.modalOverlay}>
-               <View style={styles.modalContent}>
-                  <Text style={styles.modalTitle}>Add Emergency Contact</Text>
-                  <Text style={styles.modalSubtitle}>Provide contact details of close family or friends</Text>
-
+                <SafeAreaView
+                     edges={['bottom']}
+                     style={styles.modalContent}
+                  >
+                  <Text style={styles.modalTitle}>{isEditing ? 'Edit Emergency Contact' : 'Add Emergency Contact'}</Text>
+                  <Text style={styles.modalSubtitle}> {isEditing
+                        ? 'Update contact details'
+                        : 'Provide contact details of close family or friends'}
+                  </Text>
                   <Text style={styles.label}>Full Name</Text>
                   <TextInput
                      style={styles.input}
@@ -157,18 +207,21 @@ export default function EmergencyContactsScreen() {
                   <View style={styles.modalBtnRow}>
                      <TouchableOpacity 
                         style={[styles.modalBtn, styles.modalBtnCancel]} 
-                        onPress={() => setModalVisible(false)}
+                        onPress={() => {
+                           setModalVisible(false);
+                           resetForm();
+                        }}
                      >
                         <Text style={styles.modalBtnCancelTxt}>Cancel</Text>
                      </TouchableOpacity>
                      <TouchableOpacity 
                         style={[styles.modalBtn, styles.modalBtnConfirm]} 
-                        onPress={handleAdd}
+                        onPress={handleSave}
                      >
-                        <Text style={styles.modalBtnConfirmTxt}>Save Contact</Text>
+                        <Text style={styles.modalBtnConfirmTxt}>{isEditing ? 'Update Contact' : 'Save Contact'}</Text>
                      </TouchableOpacity>
                   </View>
-               </View>
+               </SafeAreaView>
             </View>
          </Modal>
 
@@ -195,7 +248,7 @@ const styles = StyleSheet.create({
    phoneTxt: { fontSize: 13, color: '#666', marginTop: 4 },
    divider: { height: 1, backgroundColor: '#f5f5f5', marginVertical: 12 },
    actions: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-   actionBtn: { flexDirection: 'row', alignItems: 'center', gap: 4 },
+   actionBtn: { flexDirection: 'row', alignItems: 'center', gap: 4 , paddingVertical: 6},
    actionBtnTxtDelete: { fontSize: 12, color: '#888', fontWeight: '500' },
    callBtn: { backgroundColor: '#E24B4A', paddingHorizontal: 16, paddingVertical: 8, borderRadius: 8 },
    callBtnTxt: { color: '#fff', fontSize: 12, fontWeight: 'bold', marginLeft: 2 },
@@ -213,4 +266,5 @@ const styles = StyleSheet.create({
    modalBtnCancelTxt: { color: '#666', fontWeight: 'bold' },
    modalBtnConfirm: { backgroundColor: TEAL },
    modalBtnConfirmTxt: { color: '#fff', fontWeight: 'bold' },
+   editTxt: {fontSize: 12,  color: TEAL, fontWeight: '600', marginLeft: 4},
 });

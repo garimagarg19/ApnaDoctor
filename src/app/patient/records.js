@@ -174,7 +174,7 @@ export default function RecordsScreen() {
             onRequestClose={() => setUploadModalVisible(false)}
          >
             <View style={styles.modalOverlay}>
-               <View style={styles.modalContent}>
+               <SafeAreaView style={styles.modalContent}>
                   <Text style={styles.modalTitle}>Add Medical Record</Text>
                   <Text style={styles.modalSubtitle}>Keep your medical history organized in one place</Text>
 
@@ -240,7 +240,7 @@ export default function RecordsScreen() {
                         <Text style={styles.modalBtnConfirmTxt}>Save Record</Text>
                      </TouchableOpacity>
                   </View>
-               </View>
+               </SafeAreaView>
             </View>
          </Modal>
 

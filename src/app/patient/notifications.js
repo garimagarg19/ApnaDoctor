@@ -64,7 +64,7 @@ export default function NotificationsScreen() {
          case 'prescription':
             return <MaterialCommunityIcons name="file-document-edit-outline" size={20} color="#1D9E75" />;
          case 'records':
-            return <Ionicons name="clipboard-pulse-outline" size={20} color={TEAL} />;
+            return <Ionicons name="document-outline" size={20} color={TEAL} />;
          case 'billing':
             return <Ionicons name="card-outline" size={20} color="#B67512" />;
          default:
@@ -159,7 +159,7 @@ const styles = StyleSheet.create({
    titleTxtUnread: { color: TEAL, fontWeight: 'bold' },
    timeTxt: { fontSize: 10, color: '#999' },
    descTxt: { fontSize: 12, color: '#666', marginTop: 4, lineHeight: 16 },
-   unreadDot: { position: 'absolute', top: 14, right: 14, width: 8, height: 8, borderRadius: 4, backgroundColor: TEAL },
+   unreadDot: { position: 'absolute', top: 10, right: 14, width: 8, height: 8, borderRadius: 4, backgroundColor: TEAL },
    emptyView: { alignItems: 'center', justifyContent: 'center', marginTop: 80 },
    emptyTxt: { fontSize: 14, color: '#999', marginTop: 12 },
 });

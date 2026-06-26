@@ -228,7 +228,7 @@ export default function AppointmentsScreen() {
             onRequestClose={() => setCancelModalVisible(false)}
          >
             <View style={styles.modalOverlay}>
-               <View style={styles.modalContent}>
+               <SafeAreaView style={styles.modalContent}>
                   <Text style={styles.modalTitle}>Cancel Appointment</Text>
                   <Text style={styles.modalSubtitle}>Please select a reason for cancellation</Text>
 
@@ -257,7 +257,7 @@ export default function AppointmentsScreen() {
                         <Text style={styles.modalBtnConfirmTxt}>Cancel Appt</Text>
                      </TouchableOpacity>
                   </View>
-               </View>
+               </SafeAreaView>
             </View>
          </Modal>
 
@@ -269,7 +269,7 @@ export default function AppointmentsScreen() {
             onRequestClose={() => setRescheduleModalVisible(false)}
          >
             <View style={styles.modalOverlay}>
-               <View style={styles.modalContent}>
+               <SafeAreaView style={styles.modalContent}>
                   <Text style={styles.modalTitle}>Reschedule Appointment</Text>
                   <Text style={styles.modalSubtitle}>Choose a new date and time slot</Text>
 
@@ -288,17 +288,32 @@ export default function AppointmentsScreen() {
                   </View>
 
                   <Text style={styles.label}>Select Time Slot</Text>
-                  <View style={styles.pickerRow}>
+                  
+                  <ScrollView
+                     horizontal
+                     showsHorizontalScrollIndicator={false}
+                     contentContainerStyle={styles.pickerRow}
+                     >
                      {['10:00 AM', '11:30 AM', '3:00 PM', '4:00 PM'].map(t => (
-                        <TouchableOpacity 
-                           key={t} 
-                           style={[styles.timeOpt, newTime === t && styles.timeOptActive]}
-                           onPress={() => setNewTime(t)}
-                        >
-                           <Text style={[styles.timeOptTxt, newTime === t && styles.timeOptTxtActive]}>{t}</Text>
-                        </TouchableOpacity>
-                     ))}
-                  </View>
+                  <TouchableOpacity
+                     key={t}
+                     style={[
+                     styles.timeOpt,
+                     newTime === t && styles.timeOptActive,
+                     ]}
+                     onPress={() => setNewTime(t)}
+                  >
+                     <Text
+                     style={[
+                        styles.timeOptTxt,
+                        newTime === t && styles.timeOptTxtActive,
+                     ]}
+                     >
+                     {t}
+                     </Text>
+                  </TouchableOpacity>
+               ))}
+               </ScrollView>
 
                   <View style={styles.modalBtnRow}>
                      <TouchableOpacity 
@@ -314,7 +329,7 @@ export default function AppointmentsScreen() {
                         <Text style={styles.modalBtnConfirmTxt}>Reschedule</Text>
                      </TouchableOpacity>
                   </View>
-               </View>
+               </SafeAreaView>
             </View>
          </Modal>
 
@@ -392,5 +407,5 @@ const styles = StyleSheet.create({
    timeOpt: { paddingHorizontal: 12, paddingVertical: 8, borderWidth: 1.5, borderColor: '#eee', borderRadius: 8, backgroundColor: '#fafafa' },
    timeOptActive: { borderColor: TEAL, backgroundColor: '#E8F5F7' },
    timeOptTxt: { fontSize: 13, color: '#333', fontWeight: '500' },
-   timeOptTxtActive: { color: TEAL, fontWeight: 'bold' },
+   timeOptTxtActive: { color: TEAL, fontWeight: 'bold' }
 });

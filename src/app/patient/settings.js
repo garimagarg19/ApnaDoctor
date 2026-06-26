@@ -1,10 +1,17 @@
-import React, { useState } from 'react';
-import {
-   View, Text, StyleSheet, SafeAreaView, ScrollView,
-   TouchableOpacity, Switch, StatusBar, Alert
-} from 'react-native';
-import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
+import { useRouter } from 'expo-router';
+import { useState } from 'react';
+import {
+   Alert,
+   ScrollView,
+   StatusBar,
+   StyleSheet,
+   Switch,
+   Text,
+   TouchableOpacity,
+   View
+} from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 const TEAL = '#1A7E8A';
 

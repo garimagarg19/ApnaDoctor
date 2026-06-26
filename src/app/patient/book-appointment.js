@@ -10,7 +10,7 @@ import {
    TouchableOpacity,
    View
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 const TEAL = '#1A7E8A';
 const ACCENT = '#F5C27A';
@@ -57,6 +57,7 @@ const STEPS = ['Doctor', 'Date & Time', 'Patient & Mode', 'Summary'];
 export default function BookAppointmentScreen() {
    const router = useRouter();
    const params = useLocalSearchParams();
+   const insets = useSafeAreaInsets();
 
    // Wizard step
    const [step, setStep] = useState(0);
@@ -457,7 +458,14 @@ export default function BookAppointmentScreen() {
 
          {/* Bottom Action Bar */}
          {step < 3 && (
-            <View style={styles.bottomBar}>
+           <View
+               style={[
+                  styles.bottomBar,
+                  {
+                     paddingBottom: Math.max(insets.bottom, 16),
+                  },
+               ]}
+               >
                {step > 0 && (
                   <TouchableOpacity style={styles.prevBtn} onPress={goBack}>
                      <Ionicons name="arrow-back" size={18} color={TEAL} style={{ marginRight: 6 }} />

@@ -31,7 +31,7 @@ export default function ProfileScreen() {
          section: 'Payments & Support',
          items: [
             { label: 'Payments & History', icon: 'card-outline', route: '/patient/payment' },
-            { label: 'Help & Support', icon: 'help-circle-outline', route: '/patient/support' },
+            { label: 'Help & Support', icon: 'chatbubbles-outline', route: '/patient/support' },
             { label: 'Notifications Log', icon: 'notifications-outline', route: '/patient/notifications' },
          ]
       },
