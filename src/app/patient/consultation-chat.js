@@ -12,7 +12,7 @@ import {
    TouchableOpacity,
    View
 } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 const TEAL = '#1A7E8A';
 

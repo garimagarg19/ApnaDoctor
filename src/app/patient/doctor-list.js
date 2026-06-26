@@ -154,7 +154,7 @@ export default function DoctorListScreen() {
             onRequestClose={() => setFilterModalVisible(false)}
          >
             <View style={styles.modalOverlay}>
-               <View style={styles.modalContent}>
+               <SafeAreaView style={styles.modalContent}>
                   <View style={styles.modalHeader}>
                      <Text style={styles.modalTitle}>Filter Doctors</Text>
                      <TouchableOpacity onPress={resetFilters}>
@@ -218,7 +218,7 @@ export default function DoctorListScreen() {
                         <Text style={styles.modalBtnConfirmTxt}>Apply Filters</Text>
                      </TouchableOpacity>
                   </View>
-               </View>
+               </SafeAreaView>
             </View>
          </Modal>
 
